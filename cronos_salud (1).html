@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CRONOS SALUD</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --azul:#1a6fbd; --azul-c:#2d8ef0; --verde:#1cb87e; --rojo:#e63946;
+  --naranja:#f4a261; --violeta:#7b5ea7; --fondo:#f0f4f8;
+  --blanco:#fff; --gris:#334155; --gris-s:#94a3b8;
+  --sombra:0 4px 20px rgba(0,0,0,.10);
+  --sombra-f:0 8px 32px rgba(0,0,0,.18);
+  --r:clamp(16px,3vw,24px); --rg:clamp(22px,4vw,32px);
+  --fxs:clamp(.83rem,2.2vw,1.05rem);
+  --fsm:clamp(.96rem,2.5vw,1.18rem);
+  --fmd:clamp(1.08rem,3vw,1.38rem);
+  --flg:clamp(1.3rem,3.8vw,1.8rem);
+  --fxl:clamp(1.7rem,5vw,2.6rem);
+  --sps:clamp(10px,2vw,18px);
+  --spm:clamp(16px,3vw,28px);
+  --bh:clamp(58px,9vw,82px);
+  --bmed:clamp(110px,22vw,170px);
+  --nav:clamp(70px,11vw,94px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{font-family:'Nunito',sans-serif;background:var(--fondo);color:var(--gris);min-height:100vh;overflow-x:hidden;}
+.app{max-width:900px;margin:0 auto;min-height:100vh;}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;padding-bottom:calc(var(--nav)+16px);animation:fi .28s ease;}
+.screen.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* HEADER */
+.hdr{padding:var(--sps) var(--spm);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(240,244,248,.93);border-bottom:1px solid rgba(0,0,0,.05);}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:var(--flg);color:var(--azul);letter-spacing:-.5px;}
+.logo span{color:var(--verde);}
+.hdr-r{display:flex;align-items:center;gap:10px;}
+.hdr-sub{font-size:var(--fxs);color:var(--gris-s);font-weight:700;}
+.avatar{width:clamp(44px,8vw,62px);height:clamp(44px,8vw,62px);border-radius:50%;background:linear-gradient(135deg,var(--azul),var(--azul-c));display:flex;align-items:center;justify-content:center;font-size:clamp(1.2rem,3vw,1.9rem);box-shadow:var(--sombra);cursor:pointer;}
+
+/* LAYOUT */
+.ps{padding:var(--sps) var(--spm);}
+.sec{margin-bottom:var(--sps);}
+.stit{font-family:'Sora',sans-serif;font-size:var(--fxs);text-transform:uppercase;letter-spacing:1px;color:var(--gris-s);font-weight:700;margin-bottom:var(--sps);}
+
+/* HERO */
+.hero{margin:var(--sps) var(--spm);background:linear-gradient(135deg,var(--azul),var(--azul-c));border-radius:var(--rg);padding:var(--spm) var(--spm);color:#fff;box-shadow:var(--sombra-f);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:clamp(100px,20vw,200px);height:clamp(100px,20vw,200px);border-radius:50%;background:rgba(255,255,255,.08);}
+.hero-nom{font-size:var(--fxl);font-weight:900;margin-bottom:4px;line-height:1.1;}
+.hero-dni{font-size:var(--fsm);opacity:.82;margin-bottom:var(--sps);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--spm);}
+.chip{background:rgba(255,255,255,.22);border-radius:30px;padding:clamp(5px,1.2vw,9px) clamp(12px,2.5vw,20px);font-size:var(--fxs);font-weight:800;}
+.chip.epilepsia{background:rgba(123,94,167,.55);}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+@media(min-width:600px){.datos{grid-template-columns:repeat(4,1fr);}}
+.dato{background:rgba(255,255,255,.16);border-radius:clamp(10px,2vw,16px);padding:clamp(8px,2vw,14px) clamp(10px,2vw,16px);}
+.dato-l{font-size:var(--fxs);opacity:.75;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.dato-v{font-size:var(--fmd);font-weight:900;}
+
+/* BOTÓN EMERGENCIA */
+.btn-emerg{margin:0 var(--spm) var(--sps);background:linear-gradient(135deg,#e63946,#c1121f);color:#fff;border:none;border-radius:var(--rg);height:var(--bh);width:calc(100% - var(--spm)*2);font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 28px rgba(230,57,70,.45);transition:transform .15s;}
+.btn-emerg:active{transform:scale(.97);}
+.pulso{width:clamp(10px,2vw,16px);height:clamp(10px,2vw,16px);border-radius:50%;background:#fff;animation:puls 1.4s infinite;flex-shrink:0;}
+@keyframes puls{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.6);opacity:.4;}}
+
+/* BOTÓN EPILEPSIA — amarillo alarma */
+.btn-epilepsia{margin:0 var(--spm) var(--sps);background:linear-gradient(135deg,#7b5ea7,#5c3d99);color:#fff;border:none;border-radius:var(--rg);height:var(--bh);width:calc(100% - var(--spm)*2);font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:12px;box-shadow:0 8px 28px rgba(123,94,167,.45);transition:transform .15s;}
+.btn-epilepsia:active{transform:scale(.97);}
+
+/* CONTACTO */
+.ctc-card{background:var(--blanco);border-radius:var(--r);padding:clamp(14px,3vw,22px);margin-bottom:var(--sps);display:flex;align-items:center;gap:clamp(12px,2.5vw,20px);box-shadow:var(--sombra);}
+.ctc-ico{width:clamp(52px,10vw,74px);height:clamp(52px,10vw,74px);border-radius:clamp(14px,2.5vw,20px);display:flex;align-items:center;justify-content:center;font-size:clamp(1.5rem,3.5vw,2.3rem);flex-shrink:0;}
+.ctc-inf{flex:1;min-width:0;}
+.ctc-nom{font-weight:900;font-size:var(--fmd);}
+.ctc-rol{font-size:var(--fxs);color:var(--gris-s);margin-top:2px;}
+.ctc-tel{font-size:var(--fsm);color:var(--azul);font-weight:800;margin-top:4px;}
+.btn-call{background:linear-gradient(135deg,var(--verde),#15a36e);color:#fff;border:none;border-radius:clamp(12px,2.5vw,18px);width:clamp(54px,9vw,72px);height:clamp(54px,9vw,72px);font-size:clamp(1.3rem,3vw,1.9rem);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(28,184,126,.38);transition:transform .15s;flex-shrink:0;}
+.btn-call:active{transform:scale(.91);}
+
+/* MEDICACIÓN */
+.turno{background:var(--blanco);border-radius:var(--r);padding:clamp(14px,3vw,22px);margin-bottom:var(--sps);box-shadow:var(--sombra);}
+.turno-tit{font-family:'Sora',sans-serif;font-size:var(--fmd);font-weight:800;display:flex;align-items:center;gap:8px;margin-bottom:clamp(12px,2.5vw,20px);}
+.turno-h{font-size:var(--fxs);color:var(--gris-s);font-weight:700;}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(8px,2vw,16px);}
+@media(min-width:600px){.mgrid{grid-template-columns:repeat(4,1fr);}}
+.med-btn{background:var(--fondo);border:3px solid transparent;border-radius:clamp(16px,3vw,24px);padding:clamp(14px,3vw,24px) clamp(8px,2vw,14px);cursor:pointer;text-align:center;transition:all .2s;position:relative;overflow:hidden;min-height:var(--bmed);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;}
+.med-btn.tomado{background:#edfaf4;border-color:var(--verde);}
+.med-btn.tomado::after{content:'✓';position:absolute;top:10px;right:12px;color:var(--verde);font-size:clamp(1rem,2.5vw,1.5rem);font-weight:900;}
+.med-btn:active{transform:scale(.94);}
+.mico{font-size:clamp(2.5rem,7vw,4rem);}
+.mnom{font-size:var(--fsm);font-weight:900;color:var(--gris);line-height:1.2;}
+.mdos{font-size:var(--fxs);color:var(--gris-s);}
+.mhor{font-size:var(--fxs);color:var(--verde);font-weight:800;min-height:1em;}
+.prog-card{background:var(--blanco);border-radius:var(--r);padding:clamp(14px,3vw,22px);margin-bottom:var(--sps);box-shadow:var(--sombra);}
+.prog-tit{font-weight:900;font-size:var(--fmd);margin-bottom:clamp(10px,2vw,16px);}
+.prog-bg{background:var(--fondo);border-radius:10px;height:clamp(12px,2vw,20px);overflow:hidden;margin-bottom:8px;}
+.prog-fill{height:100%;border-radius:10px;background:linear-gradient(90deg,var(--verde),#56e0a8);transition:width .5s ease;}
+.prog-txt{font-size:var(--fsm);color:var(--gris-s);font-weight:700;}
+
+/* VITALES */
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,2.5vw,18px);margin-bottom:var(--sps);}
+@media(min-width:600px){.vgrid{grid-template-columns:repeat(4,1fr);}}
+.vital{background:var(--blanco);border-radius:var(--r);padding:clamp(18px,4vw,30px) clamp(10px,2.5vw,18px);box-shadow:var(--sombra);text-align:center;cursor:pointer;transition:transform .15s;border:3px solid transparent;min-height:clamp(140px,24vw,190px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.vital:active{transform:scale(.95);}
+.vital.reg{border-color:var(--verde);}
+.vico{font-size:clamp(2.2rem,6vw,3.4rem);margin-bottom:4px;}
+.vnom{font-size:var(--fxs);font-weight:800;color:var(--gris-s);text-transform:uppercase;letter-spacing:.5px;}
+.vval{font-size:clamp(1.4rem,4vw,2.2rem);font-weight:900;color:var(--gris);}
+.vuni{font-size:var(--fxs);color:var(--gris-s);}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,14px);}
+@media(min-width:600px){.sgrid{grid-template-columns:repeat(6,1fr);}}
+.sbtn{padding:clamp(14px,3vw,22px) clamp(6px,1.5vw,12px);border-radius:clamp(14px,2.5vw,20px);border:2px solid var(--fondo);background:var(--fondo);font-family:'Nunito',sans-serif;font-size:var(--fxs);font-weight:800;cursor:pointer;transition:all .2s;text-align:center;min-height:clamp(78px,14vw,110px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;line-height:1.2;}
+.sico{font-size:clamp(1.7rem,4.5vw,2.6rem);}
+
+/* HISTORIAL */
+.gcrd{background:var(--blanco);border-radius:var(--r);padding:clamp(16px,3vw,24px);margin-bottom:var(--sps);box-shadow:var(--sombra);}
+.gtit{font-weight:900;font-size:var(--fmd);margin-bottom:clamp(14px,3vw,22px);}
+.sgr{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(5px,1.2vw,10px);}
+.dc{text-align:center;}
+.dl{font-size:var(--fxs);color:var(--gris-s);font-weight:800;margin-bottom:6px;}
+.dbg{background:var(--fondo);border-radius:8px;height:clamp(80px,14vw,120px);position:relative;overflow:hidden;margin-bottom:5px;}
+.dfi{position:absolute;bottom:0;left:0;right:0;border-radius:8px;transition:height .6s ease;}
+.dp{font-size:var(--fxs);font-weight:800;}
+.pi{display:flex;align-items:center;padding:clamp(10px,2vw,16px) 0;border-bottom:1px solid var(--fondo);gap:clamp(10px,2vw,16px);}
+.pi:last-child{border-bottom:none;}
+.pf{font-size:var(--fsm);color:var(--gris-s);width:clamp(60px,10vw,86px);flex-shrink:0;font-weight:700;}
+.pb{flex:1;background:var(--fondo);border-radius:8px;height:clamp(10px,1.8vw,16px);overflow:hidden;}
+.pfi{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--azul),var(--azul-c));}
+.pv{font-size:var(--fmd);font-weight:900;color:var(--azul);width:clamp(70px,11vw,96px);text-align:right;}
+
+/* ESTUDIOS */
+.cats{display:flex;gap:clamp(6px,1.5vw,12px);overflow-x:auto;padding-bottom:6px;margin-bottom:var(--sps);scrollbar-width:none;}
+.cats::-webkit-scrollbar{display:none;}
+.cat-btn{background:var(--blanco);border:2px solid transparent;border-radius:30px;padding:clamp(10px,2vw,14px) clamp(14px,3vw,22px);font-family:'Nunito',sans-serif;font-size:var(--fsm);font-weight:800;cursor:pointer;white-space:nowrap;color:var(--gris-s);box-shadow:var(--sombra);transition:all .2s;min-height:clamp(46px,8vw,64px);}
+.cat-btn.act{background:var(--azul);color:#fff;border-color:var(--azul);}
+.ecrd{background:var(--blanco);border-radius:var(--r);padding:clamp(14px,3vw,22px);margin-bottom:var(--sps);box-shadow:var(--sombra);display:flex;align-items:center;gap:clamp(14px,2.5vw,22px);cursor:pointer;transition:transform .15s;}
+.ecrd:active{transform:scale(.98);}
+.eico{width:clamp(58px,11vw,84px);height:clamp(58px,11vw,84px);border-radius:clamp(14px,2.5vw,20px);background:var(--fondo);display:flex;align-items:center;justify-content:center;font-size:clamp(1.7rem,4.5vw,2.6rem);flex-shrink:0;}
+.einf{flex:1;min-width:0;}
+.enom{font-weight:900;font-size:var(--fmd);}
+.efec{font-size:var(--fxs);color:var(--gris-s);margin-top:3px;}
+.etip{font-size:var(--fxs);font-weight:800;color:var(--azul);margin-top:5px;}
+.efle{color:var(--gris-s);font-size:clamp(1.3rem,3vw,2rem);}
+.btn-foto{width:100%;background:var(--blanco);border:3px dashed var(--azul-c);border-radius:var(--r);height:var(--bh);font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:800;color:var(--azul);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s;}
+.btn-foto:active{background:var(--fondo);}
+
+/* ============================================================
+   PANTALLA EPILEPSIA
+   ============================================================ */
+.epi-screen{background:linear-gradient(160deg,#7b5ea7 0%,#5c3d99 100%);min-height:100vh;display:none;flex-direction:column;align-items:center;}
+.epi-screen.active{display:flex;}
+.epi-header{padding:clamp(55px,9vw,90px) var(--spm) clamp(16px,3vw,24px);text-align:center;color:#fff;width:100%;}
+.epi-titulo{font-family:'Sora',sans-serif;font-size:clamp(2rem,7vw,3.8rem);font-weight:900;letter-spacing:-1px;}
+.epi-sub{font-size:var(--fsm);opacity:.88;margin-top:6px;font-weight:700;}
+.epi-card{background:#fff;border-radius:clamp(22px,4vw,34px) clamp(22px,4vw,34px) 0 0;padding:clamp(20px,4vw,36px) clamp(18px,4vw,36px) clamp(50px,7vw,70px);width:100%;flex:1;max-width:900px;overflow-y:auto;}
+
+/* Cronómetro convulsión */
+.crono-box{background:linear-gradient(135deg,#e63946,#c1121f);border-radius:var(--rg);padding:clamp(20px,4vw,32px);margin-bottom:var(--spm);text-align:center;color:#fff;box-shadow:0 8px 28px rgba(230,57,70,.4);}
+.crono-label{font-size:var(--fxs);text-transform:uppercase;letter-spacing:1px;opacity:.85;font-weight:700;margin-bottom:8px;}
+.crono-display{font-family:'Sora',sans-serif;font-size:clamp(3rem,10vw,5.5rem);font-weight:900;letter-spacing:2px;font-variant-numeric:tabular-nums;}
+.crono-btns{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap;}
+.cbtn{padding:clamp(12px,2.5vw,18px) clamp(20px,4vw,32px);border-radius:var(--r);border:none;font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:900;cursor:pointer;transition:transform .15s;min-height:clamp(52px,8vw,70px);}
+.cbtn:active{transform:scale(.94);}
+.cbtn-start{background:#fff;color:#e63946;}
+.cbtn-stop{background:rgba(255,255,255,.25);color:#fff;border:2px solid rgba(255,255,255,.5);}
+.cbtn-reset{background:rgba(255,255,255,.15);color:#fff;}
+
+/* Protocolo pasos */
+.protocolo-titulo{font-family:'Sora',sans-serif;font-weight:800;font-size:var(--fmd);margin-bottom:var(--sps);display:flex;align-items:center;gap:8px;}
+.paso{display:flex;gap:clamp(12px,2.5vw,20px);margin-bottom:clamp(12px,2.5vw,20px);align-items:flex-start;}
+.paso-num{width:clamp(38px,7vw,52px);height:clamp(38px,7vw,52px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:var(--fmd);font-weight:900;color:#fff;flex-shrink:0;margin-top:2px;}
+.paso-num.verde{background:var(--verde);}
+.paso-num.rojo{background:var(--rojo);}
+.paso-num.azul{background:var(--azul);}
+.paso-num.naranja{background:var(--naranja);}
+.paso-num.violeta{background:var(--violeta);}
+.paso-body{flex:1;}
+.paso-tit{font-weight:900;font-size:var(--fmd);line-height:1.2;margin-bottom:4px;}
+.paso-desc{font-size:var(--fsm);color:var(--gris-s);line-height:1.5;}
+.paso-alerta{font-size:var(--fsm);color:var(--rojo);font-weight:800;margin-top:4px;}
+
+/* Alerta roja */
+.alerta-roja{background:#fff5f5;border:2px solid var(--rojo);border-radius:var(--r);padding:clamp(14px,3vw,22px);margin-bottom:var(--spm);}
+.alerta-roja-tit{font-weight:900;font-size:var(--fmd);color:var(--rojo);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.alerta-roja-item{font-size:var(--fsm);color:var(--gris);margin-bottom:6px;display:flex;align-items:flex-start;gap:8px;line-height:1.4;}
+
+/* Registro episodios */
+.epi-reg-tit{font-family:'Sora',sans-serif;font-weight:800;font-size:var(--fmd);margin-bottom:var(--sps);}
+.epi-item{background:var(--fondo);border-radius:var(--r);padding:clamp(12px,2.5vw,18px);margin-bottom:10px;display:flex;gap:12px;align-items:center;}
+.epi-fecha-col{flex-shrink:0;text-align:center;}
+.epi-fecha-dia{font-size:clamp(1.3rem,3vw,1.8rem);font-weight:900;color:var(--violeta);}
+.epi-fecha-mes{font-size:var(--fxs);color:var(--gris-s);font-weight:700;}
+.epi-detalle{flex:1;}
+.epi-dur{font-weight:900;font-size:var(--fmd);color:var(--gris);}
+.epi-tipo{font-size:var(--fxs);color:var(--violeta);font-weight:800;margin-top:2px;}
+.epi-nota{font-size:var(--fxs);color:var(--gris-s);margin-top:3px;line-height:1.4;}
+
+/* Botón registro nuevo episodio */
+.btn-nuevo-epi{width:100%;background:linear-gradient(135deg,var(--violeta),#5c3d99);color:#fff;border:none;border-radius:var(--r);height:var(--bh);font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 20px rgba(123,94,167,.4);margin-bottom:var(--sps);transition:transform .15s;}
+.btn-nuevo-epi:active{transform:scale(.97);}
+
+/* ============================================================
+   PANTALLA EMERGENCIA
+   ============================================================ */
+.emerg-screen{background:linear-gradient(160deg,#e63946,#c1121f);min-height:100vh;display:none;flex-direction:column;align-items:center;}
+.emerg-screen.active{display:flex;}
+.emerg-hdr{padding:clamp(55px,9vw,90px) var(--spm) clamp(16px,3vw,24px);text-align:center;color:#fff;width:100%;}
+.emerg-sos{font-family:'Sora',sans-serif;font-size:clamp(3.2rem,11vw,6.5rem);font-weight:900;animation:puls 1.2s infinite;}
+.emerg-sub{font-size:var(--fmd);opacity:.88;margin-top:6px;font-weight:700;letter-spacing:1px;}
+.emerg-card{background:#fff;border-radius:clamp(22px,4vw,34px) clamp(22px,4vw,34px) 0 0;padding:clamp(24px,4vw,40px) clamp(20px,4vw,40px) clamp(50px,7vw,70px);width:100%;flex:1;max-width:900px;}
+@media(min-width:600px){.emerg-card{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,4vw,40px);}}
+.efila{display:flex;align-items:flex-start;gap:clamp(14px,2.5vw,22px);margin-bottom:clamp(16px,3vw,26px);padding-bottom:clamp(16px,3vw,26px);border-bottom:2px solid var(--fondo);}
+.efila:last-child,.efila.nb{border-bottom:none;margin-bottom:0;}
+.efila.full{grid-column:1/-1;}
+.eico2{font-size:clamp(2rem,5vw,3rem);flex-shrink:0;margin-top:2px;}
+.elbl{font-size:var(--fxs);text-transform:uppercase;letter-spacing:.8px;color:var(--gris-s);font-weight:800;margin-bottom:5px;}
+.eval{font-size:var(--fmd);font-weight:900;color:var(--gris);line-height:1.4;}
+.eval.rojo{color:var(--rojo);font-size:var(--flg);}
+.eval.azul{color:var(--azul);}
+.btn-volver{position:fixed;top:clamp(16px,3vw,28px);left:clamp(16px,3vw,28px);background:rgba(255,255,255,.25);border:none;border-radius:clamp(12px,2vw,18px);padding:clamp(10px,2vw,16px) clamp(16px,3vw,24px);color:#fff;font-family:'Nunito',sans-serif;font-weight:800;font-size:var(--fsm);cursor:pointer;backdrop-filter:blur(6px);z-index:20;min-height:clamp(50px,8vw,66px);display:flex;align-items:center;}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;background:var(--blanco);border-top:1px solid rgba(0,0,0,.07);height:var(--nav);display:flex;justify-content:space-around;align-items:center;z-index:50;box-shadow:0 -4px 24px rgba(0,0,0,.09);padding:0 clamp(2px,1vw,8px);}
+.ni{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:clamp(6px,1.5vw,10px) clamp(4px,1.5vw,12px);border-radius:clamp(12px,2.5vw,20px);border:none;background:none;font-family:'Nunito',sans-serif;transition:background .15s;flex:1;}
+.ni:active{background:var(--fondo);}
+.niw{width:clamp(40px,6.5vw,56px);height:clamp(26px,4.5vw,38px);border-radius:clamp(12px,2vw,19px);background:transparent;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.ni.act .niw{background:var(--azul);}
+.ne{font-size:clamp(1.15rem,3vw,1.7rem);}
+.nl{font-size:clamp(0.58rem,1.5vw,0.82rem);font-weight:800;color:var(--gris-s);}
+.ni.act .nl{color:var(--azul);}
+
+/* MODAL */
+.moverlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;align-items:flex-end;justify-content:center;}
+.moverlay.vis{display:flex;}
+.mbox{background:var(--blanco);border-radius:clamp(22px,4vw,34px) clamp(22px,4vw,34px) 0 0;padding:clamp(24px,4vw,42px) clamp(20px,4vw,38px) clamp(44px,7vw,64px);width:100%;max-width:900px;animation:su .3s ease;}
+@keyframes su{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.mtit{font-family:'Sora',sans-serif;font-weight:800;font-size:var(--fmd);margin-bottom:clamp(14px,3vw,22px);}
+.minp{width:100%;font-size:clamp(2.2rem,7vw,3.8rem);font-weight:900;text-align:center;border:3px solid var(--fondo);border-radius:clamp(14px,2.5vw,20px);padding:clamp(14px,3vw,24px);font-family:'Nunito',sans-serif;color:var(--azul);outline:none;margin-bottom:clamp(14px,3vw,24px);}
+.minp:focus{border-color:var(--azul-c);}
+.bguar{width:100%;background:linear-gradient(135deg,var(--azul),var(--azul-c));color:#fff;border:none;border-radius:clamp(14px,2.5vw,20px);height:var(--bh);font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:900;cursor:pointer;margin-bottom:10px;}
+.bcan{width:100%;background:none;border:none;color:var(--gris-s);font-family:'Nunito',sans-serif;font-size:var(--fsm);cursor:pointer;padding:clamp(10px,2vw,16px);font-weight:700;}
+
+/* TOAST */
+.toast{position:fixed;top:clamp(72px,13vw,104px);left:50%;transform:translateX(-50%) translateY(-20px);background:var(--verde);color:#fff;padding:clamp(11px,2vw,16px) clamp(22px,4vw,36px);border-radius:40px;font-weight:900;font-size:var(--fsm);opacity:0;transition:all .3s;z-index:200;white-space:nowrap;box-shadow:0 4px 20px rgba(28,184,126,.45);pointer-events:none;max-width:90vw;overflow:hidden;text-overflow:ellipsis;}
+.toast.vis{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="toast" id="toast"></div>
+
+<!-- ===================== PERFIL ===================== -->
+<div class="screen active" id="s-perfil">
+  <div class="hdr">
+    <div class="logo">CRONOS<span>SALUD</span></div>
+    <div class="hdr-r"><div class="hdr-sub" id="fecha-h"></div><div class="avatar">👤</div></div>
+  </div>
+  <div class="hero">
+    <div class="hero-nom">Roberto García</div>
+    <div class="hero-dni">DNI 12.456.789 · Nacido: 14/03/1946</div>
+    <div class="chips">
+      <span class="chip">🧠 Esclerosis Múltiple</span>
+      <span class="chip">💉 Diabetes Tipo 2</span>
+      <span class="chip epilepsia">⚡ Epilepsia</span>
+    </div>
+    <div class="datos">
+      <div class="dato"><div class="dato-l">Sangre</div><div class="dato-v">A+</div></div>
+      <div class="dato"><div class="dato-l">Obra social</div><div class="dato-v">PAMI</div></div>
+      <div class="dato"><div class="dato-l">N° Afiliado</div><div class="dato-v">00-1234567</div></div>
+      <div class="dato"><div class="dato-l">⚠️ Alergia</div><div class="dato-v" style="color:#ff8fa3">Penicilina</div></div>
+    </div>
+  </div>
+
+  <button class="btn-emerg" onclick="irA('s-emerg')"><div class="pulso"></div>🚨 MODO EMERGENCIA GENERAL</button>
+  <button class="btn-epilepsia" onclick="irA('s-epilepsia')">⚡ PROTOCOLO CONVULSIÓN — EPILEPSIA</button>
+
+  <div class="ps">
+    <div class="sec">
+      <div class="stit">👨‍⚕️ Mi médico de cabecera</div>
+      <div class="ctc-card">
+        <div class="ctc-ico" style="background:#e8f4fd">👨‍⚕️</div>
+        <div class="ctc-inf"><div class="ctc-nom">Dr. Alejandro Brites</div><div class="ctc-rol">Neurólogo — Hospital Italiano</div><div class="ctc-tel">📞 (011) 4959-0200</div></div>
+        <button class="btn-call" onclick="toast('📞 Llamando al Dr. Brites...')">📞</button>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="stit">🏥 Centro de referencia</div>
+      <div class="ctc-card">
+        <div class="ctc-ico" style="background:#edf7f0">🏥</div>
+        <div class="ctc-inf"><div class="ctc-nom">Hospital Italiano de Bs. As.</div><div class="ctc-rol">Guardia 24hs · Pabellón Central</div><div class="ctc-tel">📞 (011) 4959-0200</div></div>
+        <button class="btn-call" onclick="toast('📞 Llamando a guardia...')">📞</button>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="stit">👨‍👩‍👧 Contactos de emergencia</div>
+      <div class="ctc-card">
+        <div class="ctc-ico" style="background:#fef3e8">👩</div>
+        <div class="ctc-inf"><div class="ctc-nom">María García</div><div class="ctc-rol">Hija · Cuidadora principal</div><div class="ctc-tel">📱 11 5555-1234</div></div>
+        <button class="btn-call" onclick="toast('📞 Llamando a María...')">📞</button>
+      </div>
+      <div class="ctc-card">
+        <div class="ctc-ico" style="background:#f3eefb">👩‍⚕️</div>
+        <div class="ctc-inf"><div class="ctc-nom">Enf. Sandra Romero</div><div class="ctc-rol">Enfermera a domicilio</div><div class="ctc-tel">📱 11 6666-5678</div></div>
+        <button class="btn-call" onclick="toast('📞 Llamando a Sandra...')">📞</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== MEDICACIÓN ===================== -->
+<div class="screen" id="s-med">
+  <div class="hdr"><div class="logo">CRONOS<span>SALUD</span></div><div class="hdr-sub" id="fecha-m"></div></div>
+  <div class="ps">
+    <div class="sec">
+      <div class="prog-card">
+        <div class="prog-tit">📊 Adherencia de hoy</div>
+        <div class="prog-bg"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+        <div class="prog-txt" id="prog-txt">0 de 7 tomas registradas</div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="turno">
+        <div class="turno-tit">☀️ Mañana <span class="turno-h">· 8:00 hs</span></div>
+        <div class="mgrid">
+          <button class="med-btn" id="m0" onclick="tomarMed(0)"><span class="mico">💊</span><div class="mnom">Meprednisona</div><div class="mdos">4 mg</div><div class="mhor" id="h0"></div></button>
+          <button class="med-btn" id="m1" onclick="tomarMed(1)"><span class="mico">🔵</span><div class="mnom">Metformina</div><div class="mdos">850 mg</div><div class="mhor" id="h1"></div></button>
+          <button class="med-btn" id="m2" onclick="tomarMed(2)"><span class="mico">⚡</span><div class="mnom">Levetiracetam</div><div class="mdos">500 mg</div><div class="mhor" id="h2"></div></button>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="turno">
+        <div class="turno-tit">🌤 Mediodía <span class="turno-h">· 13:00 hs</span></div>
+        <div class="mgrid">
+          <button class="med-btn" id="m3" onclick="tomarMed(3)"><span class="mico">🟡</span><div class="mnom">Vitamina D3</div><div class="mdos">1000 UI</div><div class="mhor" id="h3"></div></button>
+          <button class="med-btn" id="m4" onclick="tomarMed(4)"><span class="mico">💊</span><div class="mnom">Enalapril</div><div class="mdos">10 mg</div><div class="mhor" id="h4"></div></button>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="turno">
+        <div class="turno-tit">🌙 Noche <span class="turno-h">· 21:00 hs</span></div>
+        <div class="mgrid">
+          <button class="med-btn" id="m5" onclick="tomarMed(5)"><span class="mico">🟠</span><div class="mnom">Metformina</div><div class="mdos">850 mg</div><div class="mhor" id="h5"></div></button>
+          <button class="med-btn" id="m6" onclick="tomarMed(6)"><span class="mico">⚡</span><div class="mnom">Levetiracetam</div><div class="mdos">500 mg</div><div class="mhor" id="h6"></div></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CONTROLES ===================== -->
+<div class="screen" id="s-vitales">
+  <div class="hdr"><div class="logo">CRONOS<span>SALUD</span></div><div class="hdr-sub">Controles del día</div></div>
+  <div class="ps">
+    <div class="sec">
+      <div class="stit">📏 Tocá para registrar</div>
+      <div class="vgrid">
+        <div class="vital" id="vc-presion" onclick="abrirModal('presion')"><div class="vico">❤️</div><div class="vnom">Presión</div><div class="vval" id="vv-presion">—</div><div class="vuni">mmHg</div></div>
+        <div class="vital" id="vc-glucemia" onclick="abrirModal('glucemia')"><div class="vico">🩸</div><div class="vnom">Glucemia</div><div class="vval" id="vv-glucemia">—</div><div class="vuni">mg/dL</div></div>
+        <div class="vital" id="vc-peso" onclick="abrirModal('peso')"><div class="vico">⚖️</div><div class="vnom">Peso</div><div class="vval" id="vv-peso">—</div><div class="vuni">kg</div></div>
+        <div class="vital" id="vc-saturacion" onclick="abrirModal('saturacion')"><div class="vico">🫁</div><div class="vnom">Saturación</div><div class="vval" id="vv-saturacion">—</div><div class="vuni">%</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="stit">😊 ¿Cómo te sentís hoy?</div>
+      <div style="background:#fff;border-radius:var(--r);padding:clamp(14px,3vw,22px);box-shadow:var(--sombra);">
+        <div class="sgrid">
+          <button class="sbtn" onclick="toggleSint(this,'Sin síntomas')"><span class="sico">😊</span>Sin síntomas</button>
+          <button class="sbtn" onclick="toggleSint(this,'Fatiga')"><span class="sico">😴</span>Fatiga</button>
+          <button class="sbtn" onclick="toggleSint(this,'Dolor')"><span class="sico">🤕</span>Dolor</button>
+          <button class="sbtn" onclick="toggleSint(this,'Mareos')"><span class="sico">💫</span>Mareos</button>
+          <button class="sbtn" onclick="toggleSint(this,'Entumecimiento')"><span class="sico">🖐️</span>Entumec.</button>
+          <button class="sbtn" onclick="toggleSint(this,'Otro síntoma')"><span class="sico">➕</span>Otro</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== HISTORIAL ===================== -->
+<div class="screen" id="s-historial">
+  <div class="hdr"><div class="logo">CRONOS<span>SALUD</span></div><div class="hdr-sub">Mis estadísticas</div></div>
+  <div class="ps">
+    <div class="sec">
+      <div class="gcrd">
+        <div class="gtit">💊 Adherencia — últimos 7 días</div>
+        <div class="sgr">
+          <div class="dc"><div class="dl">LUN</div><div class="dbg"><div class="dfi" style="height:100%;background:linear-gradient(0deg,var(--verde),#56e0a8)"></div></div><div class="dp">100%</div></div>
+          <div class="dc"><div class="dl">MAR</div><div class="dbg"><div class="dfi" style="height:86%;background:linear-gradient(0deg,var(--verde),#56e0a8)"></div></div><div class="dp">86%</div></div>
+          <div class="dc"><div class="dl">MIÉ</div><div class="dbg"><div class="dfi" style="height:100%;background:linear-gradient(0deg,var(--verde),#56e0a8)"></div></div><div class="dp">100%</div></div>
+          <div class="dc"><div class="dl">JUE</div><div class="dbg"><div class="dfi" style="height:57%;background:linear-gradient(0deg,var(--naranja),#e8a84a)"></div></div><div class="dp">57%</div></div>
+          <div class="dc"><div class="dl">VIE</div><div class="dbg"><div class="dfi" style="height:100%;background:linear-gradient(0deg,var(--verde),#56e0a8)"></div></div><div class="dp">100%</div></div>
+          <div class="dc"><div class="dl">SÁB</div><div class="dbg"><div class="dfi" style="height:86%;background:linear-gradient(0deg,var(--verde),#56e0a8)"></div></div><div class="dp">86%</div></div>
+          <div class="dc"><div class="dl">HOY</div><div class="dbg"><div class="dfi" id="barra-hoy" style="height:0%;background:linear-gradient(0deg,var(--azul),var(--azul-c))"></div></div><div class="dp" id="pct-hoy">0%</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="gcrd">
+        <div class="gtit">❤️ Presión arterial</div>
+        <div class="pi"><div class="pf">Hoy</div><div class="pb"><div class="pfi" style="width:78%"></div></div><div class="pv">125/82</div></div>
+        <div class="pi"><div class="pf">Ayer</div><div class="pb"><div class="pfi" style="width:85%"></div></div><div class="pv">132/88</div></div>
+        <div class="pi"><div class="pf">Hace 2d</div><div class="pb"><div class="pfi" style="width:70%"></div></div><div class="pv">120/78</div></div>
+        <div class="pi"><div class="pf">Hace 3d</div><div class="pb"><div class="pfi" style="width:92%"></div></div><div class="pv">140/90</div></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="gcrd">
+        <div class="gtit">🩸 Glucemia</div>
+        <div class="pi"><div class="pf">Hoy</div><div class="pb"><div class="pfi" style="width:65%;background:linear-gradient(90deg,var(--verde),#56e0a8)"></div></div><div class="pv" style="color:var(--verde)">118 mg</div></div>
+        <div class="pi"><div class="pf">Ayer</div><div class="pb"><div class="pfi" style="width:80%;background:linear-gradient(90deg,var(--naranja),#f4a261)"></div></div><div class="pv" style="color:var(--naranja)">145 mg</div></div>
+        <div class="pi"><div class="pf">Hace 2d</div><div class="pb"><div class="pfi" style="width:60%;background:linear-gradient(90deg,var(--verde),#56e0a8)"></div></div><div class="pv" style="color:var(--verde)">109 mg</div></div>
+      </div>
+    </div>
+    <!-- Episodios convulsivos en historial -->
+    <div class="sec">
+      <div class="gcrd">
+        <div class="gtit">⚡ Episodios convulsivos — último mes</div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;">
+          <div style="flex:1;background:#f3eefb;border-radius:var(--r);padding:14px;text-align:center;">
+            <div style="font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;color:var(--violeta)">3</div>
+            <div style="font-size:var(--fxs);color:var(--gris-s);font-weight:700">episodios</div>
+          </div>
+          <div style="flex:1;background:#fff5f5;border-radius:var(--r);padding:14px;text-align:center;">
+            <div style="font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;color:var(--rojo)">2'14''</div>
+            <div style="font-size:var(--fxs);color:var(--gris-s);font-weight:700">duración prom.</div>
+          </div>
+          <div style="flex:1;background:#edf7f0;border-radius:var(--r);padding:14px;text-align:center;">
+            <div style="font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;color:var(--verde)">9d</div>
+            <div style="font-size:var(--fxs);color:var(--gris-s);font-weight:700">último ep.</div>
+          </div>
+        </div>
+        <div class="epi-item">
+          <div class="epi-fecha-col"><div class="epi-fecha-dia">20</div><div class="epi-fecha-mes">MAR</div></div>
+          <div class="epi-detalle"><div class="epi-dur">Duración: 2 min 35 seg</div><div class="epi-tipo">⚡ Tónico-clónica generalizada</div><div class="epi-nota">Posconvulsivo 8 min · Sin lesiones · Avisado Dr. Brites</div></div>
+        </div>
+        <div class="epi-item">
+          <div class="epi-fecha-col"><div class="epi-fecha-dia">11</div><div class="epi-fecha-mes">MAR</div></div>
+          <div class="epi-detalle"><div class="epi-dur">Duración: 1 min 52 seg</div><div class="epi-tipo">⚡ Ausencia prolongada</div><div class="epi-nota">Recuperación rápida · Sin caída · María presente</div></div>
+        </div>
+        <div class="epi-item">
+          <div class="epi-fecha-col"><div class="epi-fecha-dia">3</div><div class="epi-fecha-mes">MAR</div></div>
+          <div class="epi-detalle"><div class="epi-dur">Duración: 2 min 15 seg</div><div class="epi-tipo">⚡ Tónico-clónica generalizada</div><div class="epi-nota">Llamó emergencias · Hospital Italiano · Alta misma noche</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ESTUDIOS ===================== -->
+<div class="screen" id="s-estudios">
+  <div class="hdr"><div class="logo">CRONOS<span>SALUD</span></div><div class="hdr-sub">Mis estudios</div></div>
+  <div class="ps">
+    <div class="sec">
+      <div class="cats">
+        <button class="cat-btn act" onclick="filtrar(this)">Todos</button>
+        <button class="cat-btn" onclick="filtrar(this)">🧪 Laboratorio</button>
+        <button class="cat-btn" onclick="filtrar(this)">🔬 Imágenes</button>
+        <button class="cat-btn" onclick="filtrar(this)">📄 Recetas</button>
+        <button class="cat-btn" onclick="filtrar(this)">⚡ Neurología</button>
+      </div>
+      <div class="ecrd" onclick="toast('📄 Abriendo estudio...')"><div class="eico">🧪</div><div class="einf"><div class="enom">Hemograma completo</div><div class="efec">📅 15 de marzo, 2026</div><div class="etip">LABORATORIO · PAMI</div></div><div class="efle">›</div></div>
+      <div class="ecrd" onclick="toast('📄 Abriendo estudio...')"><div class="eico">🧲</div><div class="einf"><div class="enom">Resonancia magnética cerebral</div><div class="efec">📅 2 de febrero, 2026</div><div class="etip">IMAGEN · Hospital Italiano</div></div><div class="efle">›</div></div>
+      <div class="ecrd" onclick="toast('📄 Abriendo EEG...')"><div class="eico">⚡</div><div class="einf"><div class="enom">Electroencefalograma (EEG)</div><div class="efec">📅 20 de enero, 2026</div><div class="etip">NEUROLOGÍA · Hospital Italiano</div></div><div class="efle">›</div></div>
+      <div class="ecrd" onclick="toast('📄 Abriendo estudio...')"><div class="eico">📡</div><div class="einf"><div class="enom">Radiografía de tórax</div><div class="efec">📅 10 de enero, 2026</div><div class="etip">IMAGEN · Clínica San Martín</div></div><div class="efle">›</div></div>
+      <div class="ecrd" onclick="toast('📄 Abriendo estudio...')"><div class="eico">🩺</div><div class="einf"><div class="enom">HbA1c — Hemoglobina glucosilada</div><div class="efec">📅 5 de enero, 2026</div><div class="etip">LABORATORIO · PAMI</div></div><div class="efle">›</div></div>
+      <button class="btn-foto" onclick="toast('📸 Cámara lista para fotografiar el estudio')">📷 Fotografiar nuevo estudio</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== EPILEPSIA ===================== -->
+<div class="epi-screen screen" id="s-epilepsia">
+  <button class="btn-volver" onclick="irA('s-perfil')" style="background:rgba(255,255,255,.25)">← Volver</button>
+  <div class="epi-header">
+    <div class="epi-titulo">⚡ Epilepsia</div>
+    <div class="epi-sub">PROTOCOLO DE CONVULSIÓN · GUÍA PARA EL CUIDADOR</div>
+  </div>
+
+  <div class="epi-card">
+
+    <!-- CRONÓMETRO -->
+    <div class="crono-box">
+      <div class="crono-label">⏱ Cronómetro de convulsión — tocá INICIO al comenzar</div>
+      <div class="crono-display" id="crono">00:00</div>
+      <div class="crono-btns">
+        <button class="cbtn cbtn-start" id="cbtn-start" onclick="cronoIniciar()">▶ INICIO</button>
+        <button class="cbtn cbtn-stop" id="cbtn-stop" onclick="cronoDetener()" style="display:none">⏹ DETENER</button>
+        <button class="cbtn cbtn-reset" onclick="cronoReset()">↺ Reiniciar</button>
+      </div>
+      <div id="crono-aviso" style="font-size:var(--fsm);margin-top:12px;font-weight:800;min-height:1.5em;"></div>
+    </div>
+
+    <!-- ALERTA: cuándo llamar emergencias -->
+    <div class="alerta-roja">
+      <div class="alerta-roja-tit">🚨 Llamar al 107 (SAME) o 911 si...</div>
+      <div class="alerta-roja-item">⏱ <span>La convulsión dura <strong>más de 5 minutos</strong> sin detenerse</span></div>
+      <div class="alerta-roja-item">🔄 <span>Tiene <strong>dos o más convulsiones seguidas</strong> sin recuperar la conciencia</span></div>
+      <div class="alerta-roja-item">💧 <span>La convulsión ocurre <strong>dentro del agua</strong> (bañadera, pileta)</span></div>
+      <div class="alerta-roja-item">🩹 <span>Se golpeó la cabeza o sufrió <strong>una lesión visible</strong></span></div>
+      <div class="alerta-roja-item">😮‍💨 <span><strong>No respira</strong> o sus labios se ponen azules tras la convulsión</span></div>
+      <div class="alerta-roja-item">🤒 <span>Es la <strong>primera convulsión</strong> que tiene en su vida</span></div>
+      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+        <button onclick="toast('📞 Llamando al 107 — SAME...')" style="flex:1;background:var(--rojo);color:#fff;border:none;border-radius:var(--r);height:var(--bh);font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:900;cursor:pointer;min-width:120px;">📞 107 SAME</button>
+        <button onclick="toast('📞 Llamando al 911...')" style="flex:1;background:#c1121f;color:#fff;border:none;border-radius:var(--r);height:var(--bh);font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:900;cursor:pointer;min-width:120px;">📞 911</button>
+        <button onclick="toast('📞 Llamando a María...')" style="flex:1;background:var(--azul);color:#fff;border:none;border-radius:var(--r);height:var(--bh);font-family:'Nunito',sans-serif;font-size:var(--fmd);font-weight:900;cursor:pointer;min-width:120px;">📞 María (hija)</button>
+      </div>
+    </div>
+
+    <!-- PASOS DEL PROTOCOLO -->
+    <div class="protocolo-titulo">📋 Qué hacer paso a paso</div>
+
+    <div class="paso">
+      <div class="paso-num verde">1</div>
+      <div class="paso-body">
+        <div class="paso-tit">⏱ Iniciá el cronómetro</div>
+        <div class="paso-desc">Tocá INICIO arriba ahora mismo. Saber cuánto dura es clave para el médico. Si pasá de 5 minutos, llamá al 107.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num naranja">2</div>
+      <div class="paso-body">
+        <div class="paso-tit">🪑 Acostar a Roberto en el piso</div>
+        <div class="paso-desc">Con cuidado, ayudalo a bajar al suelo si está parado o sentado. Poné algo suave bajo su cabeza (una campera, una almohada).</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num rojo">3</div>
+      <div class="paso-body">
+        <div class="paso-tit">🧹 Alejar objetos peligrosos</div>
+        <div class="paso-desc">Quitá del área inmediata: mesas, sillas, objetos filosos, vidrios, cables. Creá un espacio libre de al menos 1 metro alrededor.</div>
+        <div class="paso-alerta">❌ NO le pongas nada en la boca — es un mito peligroso. No puede tragarse la lengua.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num azul">4</div>
+      <div class="paso-body">
+        <div class="paso-tit">↩️ Girar de costado (posición de recuperación)</div>
+        <div class="paso-desc">Cuando las sacudidas disminuyan, giralo suavemente sobre su costado izquierdo. Así la saliva o vómito no bloquea las vías respiratorias.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num violeta">5</div>
+      <div class="paso-body">
+        <div class="paso-tit">👁️ Observar y no contener los movimientos</div>
+        <div class="paso-desc">No intentes inmovilizar sus brazos o piernas. Las sacudidas deben terminar solas. Tu tarea es protegerlo de golpearse, no detener la convulsión.</div>
+        <div class="paso-alerta">❌ NO le des agua ni medicamentos durante la convulsión.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num verde">6</div>
+      <div class="paso-body">
+        <div class="paso-tit">🗣️ Hablarle suavemente al recuperarse</div>
+        <div class="paso-desc">Al terminar la convulsión puede estar confundido, cansado o asustado (fase posictal). Decile: "Estás bien, estoy acá, ya pasó". No lo apures a levantarse.</div>
+      </div>
+    </div>
+
+    <div class="paso">
+      <div class="paso-num azul">7</div>
+      <div class="paso-body">
+        <div class="paso-tit">📝 Registrar el episodio</div>
+        <div class="paso-desc">Usá el botón de abajo para anotar: duración, tipo de movimientos, si hubo caída, lesiones, hora del día. El Dr. Brites necesita este registro en cada visita.</div>
+      </div>
+    </div>
+
+    <!-- LO QUE NUNCA HAY QUE HACER -->
+    <div style="background:#fff5f5;border:2px solid var(--rojo);border-radius:var(--r);padding:clamp(14px,3vw,22px);margin-bottom:var(--spm);">
+      <div style="font-weight:900;font-size:var(--fmd);color:var(--rojo);margin-bottom:10px;">🚫 Lo que NUNCA hay que hacer</div>
+      <div style="font-size:var(--fsm);color:var(--gris);margin-bottom:8px;line-height:1.5;">❌ Meter objetos en la boca (cucharas, dedos, etc.)</div>
+      <div style="font-size:var(--fsm);color:var(--gris);margin-bottom:8px;line-height:1.5;">❌ Inmovilizar o sujetar los movimientos con fuerza</div>
+      <div style="font-size:var(--fsm);color:var(--gris);margin-bottom:8px;line-height:1.5;">❌ Darle agua, comida o pastillas durante la convulsión</div>
+      <div style="font-size:var(--fsm);color:var(--gris);margin-bottom:8px;line-height:1.5;">❌ Dejarlo solo hasta que esté completamente recuperado</div>
+      <div style="font-size:var(--fsm);color:var(--gris);line-height:1.5;">❌ Ponerlo boca arriba si está vomitando (girarlo de costado)</div>
+    </div>
+
+    <!-- REGISTRO NUEVO EPISODIO -->
+    <div class="epi-reg-tit">📋 Registrar nuevo episodio</div>
+    <button class="btn-nuevo-epi" onclick="registrarEpisodio()">⚡ Guardar este episodio con duración y hora</button>
+
+    <!-- HISTORIAL RECIENTE -->
+    <div class="epi-reg-tit" style="margin-top:var(--sps)">📅 Últimos episodios registrados</div>
+    <div class="epi-item">
+      <div class="epi-fecha-col"><div class="epi-fecha-dia">20</div><div class="epi-fecha-mes">MAR</div></div>
+      <div class="epi-detalle"><div class="epi-dur">Duración: 2 min 35 seg</div><div class="epi-tipo">⚡ Tónico-clónica generalizada</div><div class="epi-nota">Posconvulsivo 8 min · Sin lesiones · Avisado Dr. Brites</div></div>
+    </div>
+    <div class="epi-item">
+      <div class="epi-fecha-col"><div class="epi-fecha-dia">11</div><div class="epi-fecha-mes">MAR</div></div>
+      <div class="epi-detalle"><div class="epi-dur">Duración: 1 min 52 seg</div><div class="epi-tipo">⚡ Ausencia prolongada</div><div class="epi-nota">Recuperación rápida · Sin caída · María presente</div></div>
+    </div>
+    <div class="epi-item">
+      <div class="epi-fecha-col"><div class="epi-fecha-dia">3</div><div class="epi-fecha-mes">MAR</div></div>
+      <div class="epi-detalle"><div class="epi-dur">Duración: 2 min 15 seg</div><div class="epi-tipo">⚡ Tónico-clónica generalizada</div><div class="epi-nota">Llamó emergencias · Hospital Italiano · Alta misma noche</div></div>
+    </div>
+
+  </div><!-- /epi-card -->
+</div>
+
+<!-- ===================== EMERGENCIA ===================== -->
+<div class="emerg-screen screen" id="s-emerg">
+  <button class="btn-volver" onclick="irA('s-perfil')">← Volver</button>
+  <div class="emerg-hdr">
+    <div class="emerg-sos">🚨 SOS</div>
+    <div class="emerg-sub">DATOS MÉDICOS DE EMERGENCIA</div>
+  </div>
+  <div class="emerg-card">
+    <div class="efila full">
+      <div class="eico2">👤</div>
+      <div>
+        <div class="elbl">Paciente</div>
+        <div class="eval" style="font-size:var(--flg)">Roberto García · DNI 12.456.789</div>
+        <div class="eval" style="color:#64748b;font-size:var(--fsm)">Nacido: 14/03/1946 · Grupo: A+</div>
+      </div>
+    </div>
+    <div class="efila">
+      <div class="eico2">🧠</div>
+      <div>
+        <div class="elbl">Diagnósticos</div>
+        <div class="eval">Esclerosis Múltiple Remitente-Recurrente</div>
+        <div class="eval">Diabetes Mellitus Tipo 2</div>
+        <div class="eval" style="color:var(--violeta)">⚡ Epilepsia — Tónico-clónica generalizada</div>
+      </div>
+    </div>
+    <div class="efila">
+      <div class="eico2">⚠️</div>
+      <div>
+        <div class="elbl">⚠️ ALERGIA — NO ADMINISTRAR</div>
+        <div class="eval rojo">PENICILINA</div>
+      </div>
+    </div>
+    <div class="efila">
+      <div class="eico2">⚡</div>
+      <div>
+        <div class="elbl">Último episodio convulsivo</div>
+        <div class="eval">20/03/2026 — Duración 2 min 35 seg</div>
+        <div class="eval" style="color:var(--violeta)">Medicación antiepiléptica: Levetiracetam 500 mg x2/día</div>
+      </div>
+    </div>
+    <div class="efila">
+      <div class="eico2">💊</div>
+      <div>
+        <div class="elbl">Medicación actual completa</div>
+        <div class="eval">Meprednisona 4mg · Metformina 850mg (x2)</div>
+        <div class="eval">Enalapril 10mg · Vitamina D3 1000UI</div>
+        <div class="eval">Levetiracetam 500mg (x2/día)</div>
+      </div>
+    </div>
+    <div class="efila">
+      <div class="eico2">👨‍⚕️</div>
+      <div>
+        <div class="elbl">Médico tratante</div>
+        <div class="eval">Dr. Alejandro Brites (Neurólogo)</div>
+        <div class="eval azul">📞 (011) 4959-0200</div>
+      </div>
+    </div>
+    <div class="efila nb">
+      <div class="eico2">👩</div>
+      <div>
+        <div class="elbl">Contacto familiar</div>
+        <div class="eval">María García (Hija)</div>
+        <div class="eval azul">📱 11 5555-1234</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /app -->
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <button class="ni act" onclick="irA('s-perfil',this)"><div class="niw"><span class="ne">👤</span></div><span class="nl">Perfil</span></button>
+  <button class="ni" onclick="irA('s-med',this)"><div class="niw"><span class="ne">💊</span></div><span class="nl">Medicación</span></button>
+  <button class="ni" onclick="irA('s-vitales',this)"><div class="niw"><span class="ne">❤️</span></div><span class="nl">Controles</span></button>
+  <button class="ni" onclick="irA('s-historial',this)"><div class="niw"><span class="ne">📊</span></div><span class="nl">Historial</span></button>
+  <button class="ni" onclick="irA('s-estudios',this)"><div class="niw"><span class="ne">🔬</span></div><span class="nl">Estudios</span></button>
+  <button class="ni" onclick="irA('s-epilepsia',this)" style="position:relative;"><div class="niw" style="background:rgba(123,94,167,.15)"><span class="ne">⚡</span></div><span class="nl" style="color:var(--violeta)">Epilepsia</span></button>
+</nav>
+
+<!-- MODAL VITALES -->
+<div class="moverlay" id="modal">
+  <div class="mbox">
+    <div class="mtit" id="mtit">Ingresar valor</div>
+    <input class="minp" id="minp" type="number" placeholder="0">
+    <button class="bguar" onclick="guardarVital()">✓ Guardar</button>
+    <button class="bcan" onclick="cerrarModal()">Cancelar</button>
+  </div>
+</div>
+
+<script>
+// FECHA
+const dias=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+const meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const hoy=new Date();
+const fechaStr=dias[hoy.getDay()]+' '+hoy.getDate()+' de '+meses[hoy.getMonth()];
+['fecha-h','fecha-m'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=fechaStr;});
+
+// NAVEGACIÓN
+function irA(id,btn){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('act'));
+  if(btn)btn.classList.add('act');
+  const ocultar=['s-emerg','s-epilepsia'];
+  document.getElementById('nav').style.display=ocultar.includes(id)?'none':'flex';
+  window.scrollTo(0,0);
+}
+
+// MEDICACIÓN
+let tomadas=0; const total=7;
+function tomarMed(i){
+  const b=document.getElementById('m'+i);
+  if(b.classList.contains('tomado')){toast('⚠️ Esta toma ya fue registrada');return;}
+  b.classList.add('tomado');
+  const n=new Date();
+  const h=n.getHours().toString().padStart(2,'0')+':'+n.getMinutes().toString().padStart(2,'0');
+  document.getElementById('h'+i).textContent='✓ '+h;
+  tomadas++;
+  const pct=Math.round((tomadas/total)*100);
+  document.getElementById('prog').style.width=pct+'%';
+  document.getElementById('prog-txt').textContent=tomadas+' de '+total+' tomas registradas';
+  document.getElementById('barra-hoy').style.height=pct+'%';
+  document.getElementById('pct-hoy').textContent=pct+'%';
+  toast('✅ Registrado a las '+h);
+}
+
+// VITALES
+let vitalActual='';
+const vnom={presion:'Presión arterial (ej: 120/80)',glucemia:'Glucemia en mg/dL',peso:'Peso en kg',saturacion:'Saturación O₂ en %'};
+function abrirModal(v){vitalActual=v;document.getElementById('mtit').textContent=vnom[v];document.getElementById('minp').value='';document.getElementById('modal').classList.add('vis');setTimeout(()=>document.getElementById('minp').focus(),100);}
+function cerrarModal(){document.getElementById('modal').classList.remove('vis');}
+function guardarVital(){const v=document.getElementById('minp').value;if(!v){cerrarModal();return;}document.getElementById('vv-'+vitalActual).textContent=v;document.getElementById('vc-'+vitalActual).classList.add('reg');cerrarModal();toast('✅ '+v+' registrado');}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')cerrarModal();});
+
+// SÍNTOMAS
+function toggleSint(b,n){const on=b.style.background==='var(--azul)';b.style.background=on?'var(--fondo)':'var(--azul)';b.style.borderColor=on?'var(--fondo)':'var(--azul)';b.style.color=on?'var(--gris)':'#fff';if(!on)toast('✓ Registrado: '+n);}
+
+// ESTUDIOS
+function filtrar(b){document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('act'));b.classList.add('act');toast('📂 '+b.textContent.trim());}
+
+// CRONÓMETRO EPILEPSIA
+let cronoInterval=null, cronoSeg=0, corriendo=false;
+function cronoIniciar(){
+  if(corriendo)return;
+  corriendo=true;
+  const inicio=Date.now()-cronoSeg*1000;
+  document.getElementById('cbtn-start').style.display='none';
+  document.getElementById('cbtn-stop').style.display='inline-flex';
+  cronoInterval=setInterval(()=>{
+    cronoSeg=Math.floor((Date.now()-inicio)/1000);
+    const m=Math.floor(cronoSeg/60).toString().padStart(2,'0');
+    const s=(cronoSeg%60).toString().padStart(2,'0');
+    document.getElementById('crono').textContent=m+':'+s;
+    const av=document.getElementById('crono-aviso');
+    if(cronoSeg>=300){av.textContent='🚨 MÁS DE 5 MINUTOS — LLAMAR AL 107 AHORA';av.style.color='#ffcccc';}
+    else if(cronoSeg>=180){av.textContent='⚠️ 3 minutos — estar preparado para llamar al 107';av.style.color='#ffd9a0';}
+    else if(cronoSeg>=60){av.textContent='⏱ 1 minuto transcurrido — seguir observando';av.style.color='#fff';}
+    else{av.textContent='⏱ Cronometrando la convulsión...';av.style.color='rgba(255,255,255,.7)';}
+  },500);
+  toast('⏱ Cronómetro iniciado');
+}
+function cronoDetener(){
+  if(!corriendo)return;
+  clearInterval(cronoInterval);
+  corriendo=false;
+  document.getElementById('cbtn-start').style.display='inline-flex';
+  document.getElementById('cbtn-stop').style.display='none';
+  const m=Math.floor(cronoSeg/60);
+  const s=cronoSeg%60;
+  document.getElementById('crono-aviso').textContent='✅ Episodio finalizado: '+m+'m '+s+'s — Tocá "Guardar episodio"';
+  toast('⏹ Tiempo: '+m+' min '+s+' seg');
+}
+function cronoReset(){
+  clearInterval(cronoInterval);corriendo=false;cronoSeg=0;
+  document.getElementById('crono').textContent='00:00';
+  document.getElementById('crono-aviso').textContent='';
+  document.getElementById('cbtn-start').style.display='inline-flex';
+  document.getElementById('cbtn-stop').style.display='none';
+}
+function registrarEpisodio(){
+  const m=Math.floor(cronoSeg/60);
+  const s=cronoSeg%60;
+  const dur=cronoSeg>0?m+' min '+s+' seg':'sin tiempo registrado';
+  toast('✅ Episodio guardado: '+dur+' — '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'}));
+}
+
+// TOAST
+let tt;
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('vis');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('vis'),2600);}
+</script>
+</body>
+</html>
